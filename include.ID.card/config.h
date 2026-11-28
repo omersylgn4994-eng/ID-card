@@ -24,7 +24,7 @@
 #define PIN_OLED_SCL  22
 
 // Profile text shown on the badge.
-#define PROFILE_NAME    "AYKHAN"
-#define PROFILE_HANDLE  "@aykhan"
+#define PROFILE_NAME    "omer saruk"
+#define PROFILE_HANDLE  "@saruk"
 #define PROFILE_ROLE    "ENGINEER"
 #define PROFILE_TAGLINE "BUILD. CREATE. REPEAT."
