@@ -79,22 +79,4 @@ The current avatar is a simple generated-in-code placeholder. A later version ca
 - Check the ESP32 board's regulator and USB/power-path design. Avoid feeding USB and an external supply into the board simultaneously unless the board explicitly supports it.
 - Verify all pin mappings and electrical levels with the exact module documentation before fabricating the PCB.
 
-## Repository structure
 
-```text
-developer-id-card/
-├── include/
-│   └── config.h
-├── src/
-│   └── main.cpp
-├── docs/
-│   └── hardware.md
-├── .gitignore
-├── LICENSE
-├── platformio.ini
-└── README.md
-```
-
-## License
-
-MIT. See `LICENSE`.
