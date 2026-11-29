@@ -1,4 +1,4 @@
-# Developer ID Card
+# ID Card
 
 An ESP32-based, dual-display electronic identity badge for developers, engineers, and makers.
 
