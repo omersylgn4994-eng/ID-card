@@ -1,82 +1,61 @@
 # ID Card
 
-An ESP32-based, dual-display electronic identity badge for developers, engineers, and makers.
+**An electronic identity card for engineers and software developers.**
 
-> Status: prototype / firmware starter. Pin assignments and display drivers must be verified against the exact ESP32 Mini board and display modules before wiring or PCB fabrication.
+## About the Project
 
-## Concept
+ID Card is a project focused on creating an electronic identity card for engineers and software developers.
 
-- **1.69-inch LCD:** primary profile area (name, role, avatar placeholder).
-- **0.96-inch OLED:** compact status area (handle, role, badge status).
-- **ESP32 Mini:** controls both displays.
-- **TP4056:** charging module for a suitable single-cell Li-ion/LiPo battery.
+The project aims to create an electronic ID card using displays and a custom PCB.
 
-## Hardware
+## Hardware Components
 
-| Part | Purpose |
-|---|---|
-| ESP32 Mini | Main microcontroller |
-| Custom PCB | Interconnects modules |
-| TP4056 charging module | Charges a compatible 1-cell Li-ion/LiPo battery |
-| 1.69-inch LCD | Main identity display |
-| 0.96-inch OLED | Secondary information display |
-| Compatible protected battery | Portable power source (select separately) |
+| Component | Quantity |
+|---|---:|
+| ESP32 Mini | 1 |
+| PCB | 1 |
+| TP4056 | 1 |
+| 1.69" LCD Display | 1 |
+| 0.96" OLED Display | 1 |
 
-### Firmware assumptions
+## Project Design
 
-This starter firmware assumes:
-- The LCD is **ST7789**, SPI, 240x280 (some 1.69-inch modules use different resolutions or pinouts).
-- The OLED is **SSD1306**, I2C, 128x64.
-- Both displays can operate from the voltage levels supported by your exact modules.
-- LCD and OLED share the ESP32's SPI/I2C buses as configured in `include/config.h`.
+The planned design consists of two displays:
 
-If your module uses a different controller, resolution, or interface, update the driver and configuration before use.
+- 1.69" LCD Display
+- 0.96" OLED Display
 
-## Getting started
+## Development Status
 
-1. Install [Visual Studio Code](https://code.visualstudio.com/).
-2. Install the PlatformIO IDE extension.
-3. Open this repository folder in VS Code.
-4. Check `include/config.h` against your board's pinout and both display datasheets.
-5. Build and upload using PlatformIO.
+The project is currently in its initial development stage.
 
-Commands:
+The ESP32 Mini has not been purchased yet. Hardware assembly and implementation have not started.
 
-```bash
-pio run
-pio run --target upload
-pio device monitor
+## Bill of Materials
+
+See [BOM.ID.card.md](BOM.ID.card.md) for the preliminary component list.
+
+## Demo
+
+A working hardware demo is not available yet.
+
+## Repository Structure
+
+```text
+ID-Card/
+├── src/
+├── include/
+├── docs/
+├── BOM.md
+├── platformio.ini
+├── README.md
+└── LICENSE
 ```
 
-## Personalization
+## AI Disclosure
 
-Edit the profile constants in `include/config.h`:
-- `PROFILE_NAME`
-- `PROFILE_HANDLE`
-- `PROFILE_ROLE`
-- `PROFILE_TAGLINE`
+AI assistance was used to prepare the initial repository structure, starter files, and BOM documentation.
 
-The current avatar is a simple generated-in-code placeholder. A later version can load a converted RGB565 bitmap from flash.
+## License
 
-## Planned features
-
-- [ ] Configurable profile and handle
-- [ ] LCD profile screen
-- [ ] OLED status screen
-- [ ] Custom avatar bitmap
-- [ ] Startup animation
-- [ ] Button-controlled pages
-- [ ] Low-battery indicator (requires a correctly designed battery-sense circuit)
-- [ ] Optional BLE profile sharing
-
-## Safety and PCB notes
-
-- A TP4056 is a **single-cell Li-ion/LiPo charger**, not a general-purpose power supply or a battery protection substitute. Use a reputable module with appropriate protection, or provide a separate correctly rated protection circuit.
-- Match the charger current to the battery manufacturer's specification.
-- Confirm battery polarity, connector polarity, module input voltage, and display logic voltage before connecting power.
-- Do not solder directly to a pouch cell. Use a correctly rated connector and avoid puncturing, crushing, shorting, or overheating the battery.
-- Do not charge an unattended prototype or use a damaged/swollen battery.
-- Check the ESP32 board's regulator and USB/power-path design. Avoid feeding USB and an external supply into the board simultaneously unless the board explicitly supports it.
-- Verify all pin mappings and electrical levels with the exact module documentation before fabricating the PCB.
-
-
+MIT License.
