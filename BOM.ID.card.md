@@ -1,119 +1,159 @@
-# Bill of Materials (BOM) --- Developer ID Card
+# BILL OF MATERIALS (BOM)
 
-**Project:** Developer ID Card\
-**Revision:** 0.1 --- preliminary\
-**Status:** Draft; exact part numbers and electrical specifications are
-not yet confirmed.
+## Developer ID Card
 
-This BOM records the components currently selected for the prototype.
-Quantities are initial estimates for **one prototype unit**.
+  Document field   Value
+  ---------------- -----------------------------------------------
+  Project          Developer ID Card
+  Document         Bill of Materials (BOM)
+  Revision         0.2
+  Status           Preliminary --- specifications to be verified
+  Quantity basis   1 prototype
 
-## Confirmed / currently planned components
+## 1. Main component list
 
-  -------------------------------------------------------------------------------------
-  Ref.        Component               Qty. Specification   Status      Notes
-                                           currently known             
-  ----------- ------------- -------------- --------------- ----------- ----------------
-  U1          ESP32 Mini                 1 Exact board     Planned     Confirm the
-              development                  variant not                 exact model
-              board                        selected                    before assigning
-                                                                       GPIO pins or
-                                                                       choosing the
-                                                                       PlatformIO board
-                                                                       definition.
+  --------------------------------------------------------------------------------------------
+          Item Ref.      Component /           Qty. Current         Status    Notes
+                         Part                       specification             
+  ------------ --------- ------------- ------------ --------------- --------- ----------------
+             1 U1        ESP32 Mini               1 Exact board     Planned   Confirm model
+                         development                variant not               and pinout
+                         board                      selected                  before firmware
+                                                                              configuration
+                                                                              and PCB design.
 
-  PCB1        Custom                     1 Design and      Planned     PCB layout and
-              printed                      dimensions TBD              footprints
-              circuit board                                            depend on the
-                                                                       exact ESP32
-                                                                       board and
-                                                                       display modules.
+             2 PCB1      Custom                   1 Dimensions,     Planned   Final design
+                         printed                    layer count and           depends on the
+                         circuit board              finish TBD                selected board,
+                                                                              displays and
+                                                                              connectors.
 
-  U2          TP4056                     1 TP4056-based,   Planned     Confirm whether
-              charging                     single-cell                 the module
-              module                       Li-ion/LiPo                 includes battery
-                                           charger                     protection and
-                                                                       check its
-                                                                       charge-current
-                                                                       setting against
-                                                                       the selected
-                                                                       battery
-                                                                       specification.
+             3 U2        TP4056                   1 Single-cell     Planned   Confirm
+                         charging                   Li-ion/LiPo               protection
+                         module                     charger                   features and
+                                                                              charge-current
+                                                                              setting for the
+                                                                              selected
+                                                                              battery.
 
-  DISP1       1.69-inch LCD              1 Controller,     Planned     ST7789 is only
-              module                       resolution,                 an assumption
-                                           interface and               until the exact
-                                           voltage TBD                 module is
-                                                                       verified.
+             4 DISP1     1.69-inch LCD            1 Controller,     Planned   ST7789 is not
+                         module                     resolution,               confirmed;
+                                                    interface and             verify the exact
+                                                    voltage TBD               module before
+                                                                              choosing its
+                                                                              driver.
 
-  DISP2       0.96-inch                  1 Controller,     Planned     SSD1306 is only
-              OLED module                  resolution,                 an assumption
-                                           interface and               until the exact
-                                           voltage TBD                 module is
-                                                                       verified.
-  -------------------------------------------------------------------------------------
+             5 DISP2     0.96-inch                1 Controller,     Planned   SSD1306 is not
+                         OLED module                resolution,               confirmed;
+                                                    interface and             verify the exact
+                                                    voltage TBD               module before
+                                                                              choosing its
+                                                                              driver.
+  --------------------------------------------------------------------------------------------
 
-## Items to confirm or add before assembly
+## 2. Additional items to be selected
 
-These items were not included in the supplied component list. Add exact
-parts and quantities after selecting the hardware.
+  --------------------------------------------------------------------------------
+            Item Ref.       Component /              Qty. Required      Status
+                            Part                          information   
+  -------------- ---------- -------------- -------------- ------------- ----------
+               6 BAT1       Single-cell               TBD Chemistry,    Not
+                            rechargeable                  capacity,     selected
+                            Li-ion/LiPo                   dimensions,   
+                            battery                       connector and 
+                                                          permitted     
+                                                          charge        
+                                                          current       
 
-  ----------------------------------------------------------------------------
-  Ref.          Item                        Qty. Status        Notes
-  ------------- -------------- ----------------- ------------- ---------------
-  BAT1          Compatible                   TBD Required for  Select
-                single-cell                      portable      chemistry,
-                rechargeable                     operation;    capacity,
-                Li-ion/LiPo                      not yet       dimensions,
-                battery                          selected      connector and
-                                                               permitted
-                                                               charge current.
+               7 J1         Battery                   TBD Connector     Not
+                            connector and                 type, pitch,  selected
+                            wiring                        polarity and  
+                                                          current       
+                                                          rating        
 
-  J1            Battery                      TBD TBD           Must match the
-                connector /                                    selected
-                wiring                                         battery and PCB
-                                                               footprint;
-                                                               verify
-                                                               polarity.
+               8 J2         Programming /             TBD Depends on    Not
+                            USB connection                the selected  selected
+                                                          ESP32 Mini    
+                                                          board         
 
-  J2            Programming /                TBD TBD           Depends on the
-                USB connection                                 selected ESP32
-                                                               Mini board and
-                                                               its programming
-                                                               interface.
+               9 SW1        Power switch              TBD Type,         Optional /
+                                                          footprint and TBD
+                                                          current       
+                                                          rating        
 
-  SW1           Power switch                 TBD Optional /    Include if
-                                                 design TBD    required by the
-                                                               power
-                                                               architecture.
+              10 H1         Enclosure and             TBD Final PCB and Optional /
+                            mounting                      display       TBD
+                            hardware                      dimensions    
+  --------------------------------------------------------------------------------
 
-  H1            Mounting                     TBD Optional /    Select after
-                hardware /                       design TBD    PCB and display
-                enclosure                                      dimensions are
-                                                               finalized.
-  ----------------------------------------------------------------------------
+## 3. Procurement and verification tracker
 
-## Design checks before ordering
+  -----------------------------------------------------------------------
+  Check                   Required action         Completion
+  ----------------------- ----------------------- -----------------------
+  ESP32 board             Confirm exact model,    ☐
+                          pinout and PlatformIO   
+                          board target            
 
--   [ ] Confirm the exact ESP32 Mini board model and pinout.
--   [ ] Confirm both display modules' controller ICs, resolution, bus
-    type, logic voltage and pinout.
--   [ ] Confirm the TP4056 module's protection features and
-    charge-current configuration.
--   [ ] Select a compatible battery and verify the charging and
-    power-path design.
--   [ ] Check regulator capacity and ESP32 peak-current requirements.
--   [ ] Confirm PCB footprints, connector polarity, clearances and
-    mounting dimensions.
--   [ ] Review the schematic and PCB layout before fabrication.
+  LCD module              Confirm controller IC,  ☐
+                          resolution, interface   
+                          and logic voltage       
 
-## Important notes
+  OLED module             Confirm controller IC,  ☐
+                          resolution, interface   
+                          and logic voltage       
 
--   The TP4056 is a **single-cell Li-ion/LiPo charger**. It is not, by
-    itself, a regulated system power supply or a guarantee of battery
-    protection.
--   Do not assume display drivers, GPIO assignments or voltage levels
-    until the exact modules are identified.
--   Do not order the PCB from this preliminary BOM. Update this document
-    with manufacturer part numbers, links, footprints and verified
-    electrical specifications first.
+  Charger                 Confirm TP4056          ☐
+                          protection features and 
+                          charge-current          
+                          configuration           
+
+  Battery                 Select a compatible     ☐
+                          battery and verify its  
+                          charging requirements   
+
+  Power design            Verify regulator        ☐
+                          capacity, peak current  
+                          and power-path          
+                          arrangement             
+
+  PCB                     Confirm footprints,     ☐
+                          connectors, polarity,   
+                          clearances and mounting 
+                          dimensions              
+
+  Final review            Review schematic and    ☐
+                          PCB layout before       
+                          fabrication             
+  -----------------------------------------------------------------------
+
+## 4. Engineering notes
+
+  -----------------------------------------------------------------------
+  Topic                               Note
+  ----------------------------------- -----------------------------------
+  BOM maturity                        Preliminary BOM. Manufacturer part
+                                      numbers, suppliers, unit prices and
+                                      exact specifications are not yet
+                                      selected.
+
+  Charger                             TP4056 is for charging a
+                                      single-cell Li-ion/LiPo battery. It
+                                      is not, by itself, a regulated
+                                      system power supply or a guarantee
+                                      of battery protection.
+
+  Display drivers                     ST7789 and SSD1306 are assumptions
+                                      only; neither is confirmed for the
+                                      actual modules.
+
+  PCB release                         Do not release the PCB for
+                                      fabrication until exact modules,
+                                      footprints, electrical levels and
+                                      power architecture have been
+                                      verified.
+  -----------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+**End of document --- Developer ID Card BOM, Revision 0.2**
